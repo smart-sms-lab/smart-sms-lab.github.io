@@ -237,7 +237,7 @@ function renderPLOExplorer() {
     `;
   }).join("");
 
-  // LOGIC FOR SELECTION AND ALSO POP-UP SETUP
+ 
 
   ploGroups.querySelectorAll(".plo-button").forEach(button => {
     button.addEventListener("click", () => {
@@ -503,7 +503,164 @@ const ACTIVITY_DOWNLOADS = {
 // GET LINK ELEMENT
 const popupTemplateLink = document.getElementById('popup-template-link');
 
-// NEW: MAP OF ACTIVITY IDS TO BANNER IMAGES
+// ADD HOVER IMAGES FOR EACH CATEGORY
+const CATEGORY_HOVER_DATA = {
+  1: {
+    image: "Images/ga1-hover.png",
+    title: "Knowledge Base for Engineering",
+    description: "Apply knowledge of mathematics, natural sciences, engineering fundamentals, and specialized engineering knowledge to solve complex engineering problems."
+  },
+  2: {
+    image: "Images/ga2-hover.png",
+    title: "Problem Analysis",
+    description: "Identify, formulate, analyze, and solve complex engineering problems using engineering principles and analytical methods."
+  },
+  3: {
+    image: "Images/ga3-hover.png",
+    title: "Investigation",
+    description: "Investigate complex problems through research, experimentation, data analysis, and interpretation of results."
+  },
+  4: {
+    image: "Images/ga4-hover.png",
+    title: "Design",
+    description: " The ability to perform engineering design. Engineering design is a process of making informed decisions to creatively devise products, systems, components, or processes to meet specified goals based on engineering analysis and judgement."
+  },
+  5: {
+    image: "Images/ga5-hover.png",
+    title: "Use of Engineering Tools",
+    description: "An ability to create, select, apply, and adapt appropriate techniques, resources, and modern engineering tools to a range of engineering activities from simple to complex."
+  },
+  6: {
+    image: "Images/ga6-hover.png",
+    title: "Individual and Teamwork",
+    description: "An ability to work effectively as a member and leader in teams, preferably in a multi-disciplinary setting."
+  },
+  7: {
+    image: "Images/ga7-hover.png",
+    title: "Communication Skills",
+    description: "An ability to communicate complex engineering concepts within the profession and with society at large, including ability to comprehend and write effective reports and design documentation, and to give and effectively respond to clear instructions."
+  },
+  8: {
+    image: "Images/ga8-hover.png",
+    title: "Professionalism",
+    description: "An understanding of the roles and responsibilities of the professional engineer in society, especially the primary role of protection of the public and the public interest."
+  },
+  9: {
+    image: "Images/ga9-hover.png",
+    title: "Impact on Society and Environment",
+    description: "An ability to analyze social and environmental aspects of engineering activities. Such ability includes an understanding of the concepts of sustainable design."
+  },
+  10: {
+    image: "Images/ga10-hover.png",
+    title: "Ethics and Equity",
+    description: "An ability to apply professional ethics, accountability, and equity."
+  },
+  11: {
+    image: "Images/ga11-hover.png",
+    title: "Economics and Project Management",
+    description: "An ability to appropriately incorporate economics and business practices including project, risk, and change management into the practice of engineering and to understand their limitations."
+  },
+  12: {
+    image: "Images/ga12-hover.png",
+    title: "Lifelong Learning",
+    description: "An ability to identify and to address their own educational needs in a changing world in ways sufficient to maintain their competence and to allow them to contribute to the advancement of knowledge."
+  }
+};
+
+
+//HOVE OVER DESCRIPTIONS
+
+  // ==========================================
+  // GRADUATE ATTRIBUTE FLOATING HOVER PREVIEW
+  // ==========================================
+
+  // Get the floating preview elements from the HTML
+  const gaPreview = document.getElementById("ga-hover-preview");
+  const gaPreviewImage = document.getElementById("ga-preview-image");
+  const gaPreviewNumber = document.getElementById("ga-preview-number");
+  const gaPreviewTitle = document.getElementById("ga-preview-title");
+  const gaPreviewDescription = document.getElementById("ga-preview-description");
+
+  // Show the floating preview for the selected GA
+  function showGAPreview(categoryId) {
+    const data = CATEGORY_HOVER_DATA[categoryId];
+
+    // Stop if this category has no hover information
+    if (!data) {
+      console.warn("No hover data found for GA:", categoryId);
+      return;
+    }
+
+    // Check that the preview elements exist in the HTML
+    if (
+      !gaPreview ||
+      !gaPreviewImage ||
+      !gaPreviewNumber ||
+      !gaPreviewTitle ||
+      !gaPreviewDescription
+    ) {
+      console.error("One or more GA hover preview elements are missing from the HTML.");
+      return;
+    }
+
+    // Update the image and text
+    gaPreviewImage.src = data.image;
+    gaPreviewImage.alt = data.title;
+
+    gaPreviewNumber.textContent =
+      `GRADUATE ATTRIBUTE ${String(categoryId).padStart(2, "0")}`;
+
+    gaPreviewTitle.textContent = data.title;
+    gaPreviewDescription.textContent = data.description;
+
+    // Make the preview visible
+    gaPreview.classList.add("is-visible");
+  }
+
+  // Hide the floating preview
+  function hideGAPreview() {
+    if (gaPreview) {
+      gaPreview.classList.remove("is-visible");
+    }
+  }
+
+  // Connect each GA icon to its matching preview
+  categoryButtons.forEach(button => {
+
+    // Find the element that contains the category number.
+    // This works whether data-category-id is on the icon
+    // itself or on one of its parent elements.
+    const categoryElement = button.closest("[data-category-id]");
+
+    const categoryId = Number(
+      categoryElement?.dataset.categoryId
+    );
+
+    // Skip icons without a valid category number
+    if (!Number.isFinite(categoryId)) {
+      console.warn("Could not find category ID for:", button);
+      return;
+    }
+
+    // Show the correct preview when the mouse enters
+    button.addEventListener("mouseenter", () => {
+      showGAPreview(categoryId);
+    });
+
+    // Hide the preview when the mouse leaves
+    button.addEventListener("mouseleave", hideGAPreview);
+
+    // Also support keyboard users
+    button.addEventListener("focus", () => {
+      showGAPreview(categoryId);
+    });
+
+    button.addEventListener("blur", hideGAPreview);
+  });
+
+
+
+
 
 
 // CUSTOM BACKGROUND IMAGES FOR EXPERIENTIAL LEARNING ACTIVITIES
