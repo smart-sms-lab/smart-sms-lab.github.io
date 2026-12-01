@@ -79,65 +79,173 @@ const CATEGORY_DATA = {
 
 const PLO_DATA = {
   1: [
-    { code: "1.1", title: "Apply Foundational Knowledge in Engineering Contexts", learning: [1], assessment: [1] },
-    { code: "1.2", title: "Integrate Foundational and Specialized Engineering Knowledge", learning: [4, 7], assessment: [4, 7] },
-    { code: "1.3", title: "Cultural Competency and History", learning: [7], assessment: [7] }
+    { 
+      code: "1.1",
+      title: "Apply Foundational Knowledge in Engineering Contexts",
+      description: "Apply foundational knowledge in mathematics, natural sciences, and engineering fundamentals to engineering contexts.",
+      learning: [1],assessment: [1]
+    },
+
+    { 
+      code: "1.2",
+      title: "Integrate Foundational and Specialized Engineering Knowledge",
+      description: "Integrate foundational and specialized engineering knowledge, while recognizing the assumptions, limits, and contexts of that knowledge, to support advanced study and professional practice.",
+      learning: [4, 7],assessment: [4, 7]
+    },
   ],
   2: [
-    { code: "2.1", title: "Problem Identification and Analysis", learning: [10], assessment: [10] },
-    { code: "2.2", title: "Analytical Modelling and Reasoning", learning: [16], assessment: [16] },
-    { code: "2.3", title: "Substantiate and Evaluate Analytical Conclusions", learning: [13], assessment: [13] },
-    { code: "2.4", title: "Intersectionality and Knowledge Systems", learning: [10, 13], assessment: [10, 13] }
+    { code: "2.1", title: "Problem Identification and Analysis",
+      description: "Frame complex engineering problems by critically defining system boundaries, articulating assumptions, distinguishing between relevant and irrelevant information and exploring alternative problem interpretations to enable effective and innovative solution pathways.",
+       learning: [10], assessment: [10] },
+
+
+    { code: "2.2", title: "Analytical Modelling and Reasoning", 
+      description:"Apply mathematical, scientific, and engineering principles, including appropriate abstractions, modelling and optimization methods, to analyze and generate solutions for complex engineering problems.",
+      learning: [16], assessment: [16] },
+
+
+    { code: "2.3", title: "Substantiate and Evaluate Analytical Conclusions", 
+      description:"Evaluate analytical results by checking assumptions, uncertainty, sources of error, and model or method limitations, and justify conclusions or recommendations based on the strength of the available evidence.",
+      learning: [13], assessment: [13] },
+
+    { code: "2.4", title: "Intersectionality and Knowledge Systems", 
+      description: "Analyze complex engineering problems using a relational and intersectional approach that critically engages multiple ways of knowing, being, and doing — including First Nations, Métis and Inuit and Western knowledge systems — evaluates their underlying assumptions, and develops evidence-based conclusions that acknowledge limitations and impacts.",
+      learning: [10, 13], assessment: [10, 13] }
   ],
   3: [
-    { code: "3.1", title: "Critically Evaluate Data", learning: [19, 25], assessment: [19, 25] },
-    { code: "3.2", title: "Synthesize Evidence and Justify Conclusions", learning: [22, 25], assessment: [22, 25] }
+    { code: "3.1", title: "Critically Evaluate Data", 
+      description:"Critically evaluate data from experiments, simulations, and field, operational, or observational sources, accounting for uncertainty, variability, measurement limitations, and model assumptions.",
+      learning: [19, 25], assessment: [19, 25] },
+
+
+    { code: "3.2", title: "Synthesize Evidence and Justify Conclusions", 
+      description: "Synthesize information from investigations and multiple data sources and justify defensible engineering conclusions grounded in evidence.",
+      learning: [22, 25], assessment: [22, 25] }
   ],
   4: [
-    { code: "4.1", title: "Problem Definition", learning: [2], assessment: [2] },
-    { code: "4.2", title: "Design and Development of Engineering Solutions", learning: [5], assessment: [5] },
-    { code: "4.3", title: "Apply Iterative and Evidence-Informed Design Processes", learning: [2, 5], assessment: [2, 5] },
-    { code: "4.4", title: "Engage Stakeholders and Diverse Knowledge Systems in Design", learning: [8], assessment: [8] },
-    { code: "4.5", title: "Integrate Sustainability and Systems Thinking into Design Decisions", learning: [2, 8], assessment: [2, 8] }
+    { code: "4.1", title: "Problem Definition", 
+      description:"Frame complex engineering design problems by integrating stakeholder perspectives, contextual considerations, system dynamics, and concern for human and environmental well-being to establish appropriate requirements, criteria, constraints, and problem boundaries.",
+      learning: [2], assessment: [2] },
+
+    { code: "4.2", title: "Design and Development of Engineering Solutions", 
+      description: "Design creative, feasible, and evidence-informed systems, components or processes that address complex, open-ended engineering problems and meet specified performance requirements while accounting for technical, safety, regulatory, societal, environmental, and resource constraints.",
+      learning: [5], assessment: [5] },
+
+    { code: "4.3", title: "Apply Iterative and Evidence-Informed Design Processes", 
+      description: "Apply iterative, evidence-informed design processes, including prototyping, testing, and refinement, to improve performance and address uncertainty in complex engineering systems.",
+      learning: [2, 5], assessment: [2, 5] },
+
+
+    { code: "4.4", title: "Engage Stakeholders and Diverse Knowledge Systems in Design", 
+      description: "Engage stakeholders and diverse knowledge systems in design with humility, respect, and care, integrating relevant perspectives into the co-development and evaluation of engineering solutions.", 
+      learning: [8], assessment: [8] },
+
+    { code: "4.5", title: "Integrate Sustainability and Systems Thinking into Design Decisions",
+      description: "Integrate environmental, societal, and cultural considerations into engineering design decisions by critically evaluating trade-offs, balancing competing objectives, and designing for long-term sustainability and system resilience.", 
+      learning: [2, 8], assessment: [2, 8] }
   ],
   5: [
-    { code: "5.1", title: "Select and Apply Engineering Tools Appropriately", learning: [11], assessment: [11] },
-    { code: "5.2", title: "Critically Evaluate Tool Outputs and Limitations", learning: [17], assessment: [17] },
-    { code: "5.3", title: "Adapt, Extend, and Innovate Engineering Tools", learning: [14, 17], assessment: [14, 17] }
+    { code: "5.1", title: "Select and Apply Engineering Tools Appropriately", 
+      description: "Select and apply engineering techniques, computational, experimental, and data-driven tools suited to the problem context to address engineering problems across a range of complexity.",
+      learning: [11], assessment: [11] },
+
+    { code: "5.2", title: "Critically Evaluate Tool Outputs and Limitations", 
+      description: "Critically evaluate the assumptions, data quality, limitations, and potential biases of engineering tools and models to ensure reliable, valid, and context-aware engineering analysis and decision-making.",
+      learning: [17], assessment: [17] },
+
+    { code: "5.3", title: "Adapt, Extend, and Innovate Engineering Tools", 
+      description: "Adapt, extend, and innovate tools, models, and methods to address novel or complex challenges when existing approaches are insufficient.",
+      learning: [14, 17], assessment: [14, 17] }
   ],
   6: [
-    { code: "6.1", title: "Contribute Responsibly and Effectively Within Collaborative and Interdisciplinary Teams", learning: [20, 23], assessment: [20, 23] },
-    { code: "6.2", title: "Exercise Initiative and Leadership in Teams", learning: [26], assessment: [26] }
+    { code: "6.1", title: "Contribute Responsibly and Effectively Within Collaborative and Interdisciplinary Teams", 
+      description: "Collaborate responsibly and effectively within interdisciplinary teams, demonstrating shared accountability for collective outcomes.Adapt, extend, and innovate tools, models, and methods to address novel or complex challenges when existing approaches are insufficient.",
+      learning: [20, 23], assessment: [20, 23] },
+
+    { code: "6.2", title: "Exercise Initiative and Leadership in Teams", 
+      description: "Practice shared and adaptive leadership within teams by facilitating inclusive collaboration, navigating power dynamics constructively, and strengthening collective performance.",
+      learning: [26], assessment: [26] }
   ],
   7: [
-    { code: "7.1", title: "Communicate Engineering Knowledge Clearly and Responsibly", learning: [3, 6], assessment: [3, 6] },
-    { code: "7.2", title: "Listen, Interpret and Engage", learning: [9], assessment: [9] }
+    { code: "7.1", title: "Communicate Engineering Knowledge Clearly and Responsibly", 
+      description: "Communicate complex engineering concepts, analyses, and decisions clearly, accurately, and responsibly to diverse technical and non-technical audiences through written, oral, visual, graphical and digital forms.",
+      learning: [3, 6], assessment: [3, 6] },
+
+    { code: "7.2", title: "Listen, Interpret and Engage", 
+      description: "Listen actively, interpret, and respond to the perspectives, concerns, and knowledge of diverse stakeholders with empathy and respect, integrating this understanding into engineering communication and decision-making.",
+      learning: [9], assessment: [9] }
   ],
   8: [
-    { code: "8.1", title: "Public Protection, Professional Obligation, and Societal Trust", learning: [12, 18], assessment: [12, 18] },
-    { code: "8.2", title: "Professional Judgement, Conduct, and Accountability", learning: [15, 18], assessment: [15, 18] }
+    { code: "8.1", title: "Public Protection, Professional Obligation, and Societal Trust", 
+      description: "Prioritize public protection and act in the public interest within applicable laws, regulations, and professional standards, sustaining societal trust in the profession.",
+      learning: [12, 18], assessment: [12, 18] },
+
+    { code: "8.2", title: "Professional Judgement, Conduct, and Accountability", 
+      description: "Exercise professional judgment and accountability by acting with honesty, integrity, reliability, and respect; acknowledging errors, uncertainty, and limits of competence; and responding responsibly to competing obligations, external pressures, or legal and regulatory constraints.",
+      learning: [15, 18], assessment: [15, 18] }
   ],
   9: [
-    { code: "9.1", title: "Indigenous Relationship and Intercultural Partnership in Engineering", learning: [21, 24], assessment: [21, 24] },
-    { code: "9.2", title: "Systems Level and Structural Impact Analysis", learning: [21, 27], assessment: [21, 27] },
-    { code: "9.3", title: "Sustainability and Intergenerational Responsibility", learning: [24, 27], assessment: [24, 27] }
+    { code: "9.1", title: "Indigenous Relationship and Intercultural Partnership in Engineering", 
+      description:"Critically analyze engineering activities in relation to First Nations, Métis and Inuit Lands, Peoples, and communities by recognizing Land as relational, not only as a physical site or resource, but as living, storied, ecological, legal, cultural, spiritual, and intergenerational, and by assessing how respectful partnership, Indigenous sovereignty, Knowledge Systems, treaty relationships, rights, responsibilities, and intercultural competency should shape engineering decisions, impacts, and project adaptation.",
+      learning: [21, 24], assessment: [21, 24] },
+      
+    { code: "9.2", title: "Systems Level and Structural Impact Analysis", 
+      description: "Critically interrogate how engineering activities interact with environmental, societal, economic, health, safety, legal, and cultural systems, and examine how historical and contemporary power structures, including colonial and global dynamics, shape the distribution of impacts, risks, and benefits across communities.",
+      learning: [21, 27], assessment: [21, 27] },
+
+    { code: "9.3", title: "Sustainability and Intergenerational Responsibility", 
+      description: "Evaluate the short- and long-term environmental and societal consequences of engineering decisions, apply principles of sustainability and environmental stewardship, and act with responsibility toward ecological resilience, affected communities, and future generations.",
+      learning: [24, 27], assessment: [24, 27] }
   ],
+
   10: [
-    { code: "10.1", title: "Ethical Reasoning & Professional Judgement", learning: [31], assessment: [31] },
-    { code: "10.2", title: "Accountability and Responsibility", learning: [34], assessment: [34] },
-    { code: "10.3", title: "Equity, Diversity, and Inclusive Practice", learning: [28], assessment: [28] },
-    { code: "10.4", title: "Integrate Ethical and Equity Considerations in Engineering", learning: [28, 31], assessment: [28, 31] },
-    { code: "10.5", title: "Ethical and Relational Engagement", learning: [34], assessment: [34] }
+    { code: "10.1", title: "Ethical Reasoning & Professional Judgement", 
+      description: "Formulate and justify defensible decisions regarding ethical issues in engineering by analyzing competing obligations, evaluating consequences and applying professional codes, standards, and ethical frameworks in the public interest.",
+      learning: [31], assessment: [31] },
+
+    { code: "10.2", title: "Accountability and Responsibility", 
+      description: "Exercise professional accountability by upholding legal, ethical, and professional responsibilities and by taking responsibility for the consequences of engineering decisions and actions.",
+      learning: [34], assessment: [34] },
+
+    { code: "10.3", title: "Equity, Diversity, and Inclusive Practice", 
+      description: "Identify and address systemic inequities in engineering contexts by evaluating how technologies, designs, and decisions distribute risks, benefits, and opportunities across diverse and historically, persistently or systemically marginalized communities.",
+      learning: [28], assessment: [28] },
+
+    { code: "10.4", title: "Integrate Ethical and Equity Considerations in Engineering", 
+      description: "Integrate ethical and equity considerations into engineering practice by evaluating trade-offs among technical, economic, societal, environmental, and human factors to support responsible and just outcomes.",
+      learning: [28, 31], assessment: [28, 31] },
+
+    { code: "10.5", title: "Ethical and Relational Engagement", 
+      description: "Explain how to engage ethically and reciprocally with First Nations, Métis and Inuit communities, Elders, and Knowledge Keepers by applying frameworks that prioritize sovereignty, rights, values, protocols, consent, reciprocity, knowledge protection, mutual benefit, and the prevention of harms associated with non-engagement or inadequate engagement in engineering contexts.",
+      learning: [34], assessment: [34] }
   ],
+
   11: [
-    { code: "11.1", title: "Economic and Risk-Informed Engineering Decision Making", learning: [29], assessment: [29] },
-    { code: "11.2", title: "Project Organization and Execution", learning: [35], assessment: [35] },
-    { code: "11.3", title: "Enterprise and Value Creation", learning: [32], assessment: [32] },
-    { code: "11.4", title: "Consultation and Relationship Building", learning: [32, 35], assessment: [32, 35] }
+    { code: "11.1", title: "Economic and Risk-Informed Engineering Decision Making", 
+      description: "Justify engineering decisions by applying economic analysis, technical and project risk assessment, and trade-off evaluation to support technically sound and economically viable solutions under conditions of uncertainty.",
+      learning: [29], assessment: [29] },
+
+    { code: "11.2", title: "Project Organization and Execution", 
+      description: "Execute engineering projects by establishing scope, objectives, constraints, resources, schedules, and deliverables, and adapting plans in response to technical, economic, and organizational change.",
+      learning: [35], assessment: [35] },
+
+    { code: "11.3", title: "Enterprise and Value Creation", 
+      description: "Evaluate opportunities for responsible value creation within organizational contexts by managing constraints and recognizing the limitations of economic and management models.",
+      learning: [32], assessment: [32] },
+
+    { code: "11.4", title: "Consultation and Relationship Building", 
+      description: "Develop intercultural communication skills and an understanding of the professional responsibility to consult with local First Nations, Métis and Inuit Peoples on engineering activities, build sustained relationships, and account for the technical, ethical, legal, social, and project risks associated with non-engagement or inadequate engagement.",
+      learning: [32, 35], assessment: [32, 35] }
+
   ],
   12: [
-    { code: "12.1", title: "Reflective Professional Self-Assessment", learning: [30, 36], assessment: [30, 36] },
-    { code: "12.2", title: "Collaborative and Adaptive Knowledge Development", learning: [33, 36], assessment: [33, 36] }
+    { code: "12.1", title: "Reflective Professional Self-Assessment", 
+      description: "Critically reflect on their professional practice and competence, recognize the limits of their expertise, and address their learning needs required to maintain responsible, ethical engineering practice.",
+      learning: [30, 36], assessment: [30, 36] },
+
+    { code: "12.2", title: "Collaborative and Adaptive Knowledge Development",
+      description: "Strategically integrate new and emerging knowledge into their professional practice through self-directed learning, interdisciplinary collaboration, reciprocal engagement with knowledge holders, and engagement with professional learning communities to respond effectively to emerging technical, societal, and organizational challenges.",
+      learning: [33, 36], assessment: [33, 36] }
   ]
 };
 
@@ -228,8 +336,13 @@ function renderPLOExplorer() {
         <div class="plo-button-grid">
           ${outcomes.map(outcome => `
             <button class="plo-button ${activePLOs.has(outcome.code) ? "selected" : ""}" type="button" data-plo-code="${outcome.code}" aria-pressed="${activePLOs.has(outcome.code)}">
+
               <span class="plo-code">PLO ${outcome.code}</span>
               <span class="plo-title">${outcome.title}</span>
+              <span class="plo-tooltip">
+                ${outcome.description || "Description coming soon."}
+                </span>
+
             </button>
           `).join("")}
         </div>
