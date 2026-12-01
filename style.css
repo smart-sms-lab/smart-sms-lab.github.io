@@ -1779,3 +1779,62 @@ body.modal-open {
     font-size: 23px;
   }
 }
+
+
+/* ==========================================
+   PLO TEXT-ONLY HOVER TOOLTIP
+========================================== */
+
+.plo-button {
+  position: relative;
+}
+
+/* Hidden description by default */
+.plo-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  transform: translate(-50%, 8px);
+
+  width: min(320px, 80vw);
+  padding: 18px 20px;
+
+  background: #1769e0;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: left;
+
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.20);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  z-index: 100;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Small triangle underneath the tooltip */
+.plo-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  border: 8px solid transparent;
+  border-top-color: #1769e0;
+}
+
+/* Show description when hovering or using keyboard */
+.plo-button:hover .plo-tooltip,
+.plo-button:focus-visible .plo-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
