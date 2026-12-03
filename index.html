@@ -289,7 +289,19 @@
                   <h4 id="case-study-title"></h4>
                   <p id="case-study-summary"></p>
                 </div>
-                <img id="popup-image" src="" alt="">
+                <figure id="case-study-figure" class="case-study-figure" hidden>
+                  <div class="figure-header">
+                    <span>Experiential learning process</span>
+                    <span id="figure-reference"></span>
+                  </div>
+                  <div class="figure-stage">
+                    <img id="popup-image" src="" alt="">
+                  </div>
+                  <figcaption>
+                    <span id="figure-caption"></span>
+                    <span>Undergraduate engineering case study</span>
+                  </figcaption>
+                </figure>
                 <div class="case-reader-grid">
                   <section><small>THE CONTEXT</small><p id="case-study-context"></p></section>
                   <section><small>THE CHALLENGE</small><p id="case-study-challenge"></p></section>
@@ -315,14 +327,68 @@
               <p class="panel-intro" id="templates-intro">Download and customize these resources for your course, learning management system, or accreditation file.</p>
               <div class="template-grid">
                 <article class="template-card">
-                  <span class="template-file-type">HTML</span>
+                  <span class="template-file-type">WORD + PDF</span>
                   <div><small id="planner-type-label">ACTIVITY DESIGN</small><h4 id="planner-title">Faculty planning worksheet</h4><p id="planner-description">Define outcomes, constraints, student tasks, timing, and evidence collection.</p></div>
-                  <button class="download-button" type="button" data-template="planner"><span id="planner-button-label">Download template</span> <span aria-hidden="true">↓</span></button>
+                  <div class="download-actions">
+                    <button class="download-button" type="button" data-template="planner" data-format="word"><span id="planner-button-label">Word (.doc)</span> <span aria-hidden="true">↓</span></button>
+                    <button class="download-button secondary" type="button" data-template="planner" data-format="pdf">Fillable PDF <span aria-hidden="true">↓</span></button>
+                  </div>
                 </article>
                 <article class="template-card">
-                  <span class="template-file-type">HTML</span>
-                  <div><small>ASSESSMENT</small><h4>Graduate attribute rubric</h4><p>A four-level rubric for technical quality, process, evidence, and reflection.</p></div>
-                  <button class="download-button" type="button" data-template="rubric">Download rubric <span aria-hidden="true">↓</span></button>
+                  <span class="template-file-type">WORD + PDF</span>
+                  <div><small id="rubric-type-label">ASSESSMENT</small><h4 id="rubric-title">Graduate attribute rubric</h4><p id="rubric-description">A four-level rubric for technical quality, process, evidence, and reflection.</p></div>
+                  <div class="download-actions">
+                    <button class="download-button" type="button" data-template="rubric" data-format="word">Word (.doc) <span aria-hidden="true">↓</span></button>
+                    <button class="download-button secondary" type="button" data-template="rubric" data-format="pdf">Fillable PDF <span aria-hidden="true">↓</span></button>
+                  </div>
+                </article>
+                <article class="template-card" id="lab-checklist-card" hidden>
+                  <span class="template-file-type">WORD + PDF</span>
+                  <div><small>LAB READINESS</small><h4>Setup and safety checklist</h4><p>Verify equipment, PPE, operating limits, instrumentation, startup, steady-state, and shutdown procedures.</p></div>
+                  <div class="download-actions">
+                    <button class="download-button" type="button" data-template="lab-checklist" data-format="word">Word (.doc) <span aria-hidden="true">↓</span></button>
+                    <button class="download-button secondary" type="button" data-template="lab-checklist" data-format="pdf">Fillable PDF <span aria-hidden="true">↓</span></button>
+                  </div>
+                </article>
+                <article class="template-card" id="concept-question-set-card" hidden>
+                  <span class="template-file-type">WORD + PDF</span>
+                  <div><small>READY-TO-ADAPT ITEMS</small><h4>Heat-exchanger concept question set</h4><p>Five diagnostic questions with response prompts, correct answers, misconception notes, and follow-up teaching actions.</p></div>
+                  <div class="download-actions">
+                    <button class="download-button" type="button" data-template="concept-question-set" data-format="word">Word (.doc) <span aria-hidden="true">↓</span></button>
+                    <button class="download-button secondary" type="button" data-template="concept-question-set" data-format="pdf">Fillable PDF <span aria-hidden="true">↓</span></button>
+                  </div>
+                </article>
+                <article class="template-card" id="cad-build-log-card" hidden>
+                  <span class="template-file-type">WORD + PDF</span>
+                  <div><small>ADDITIVE MANUFACTURING</small><h4>Print preparation and build log</h4><p>Record model version, material, slicing settings, orientation, supports, build observations, dimensional checks, defects, and revisions.</p></div>
+                  <div class="download-actions">
+                    <button class="download-button" type="button" data-template="cad-build-log" data-format="word">Word (.doc) <span aria-hidden="true">↓</span></button>
+                    <button class="download-button secondary" type="button" data-template="cad-build-log" data-format="pdf">Fillable PDF <span aria-hidden="true">↓</span></button>
+                  </div>
+                </article>
+                <article class="template-card" id="software-exam-pack-card" hidden>
+                  <span class="template-file-type">WORD + PDF</span>
+                  <div><small>READY-TO-ADAPT PRACTICAL</small><h4>CAD practical exam task pack</h4><p>Provide a controlled design-change task, required evidence, submission manifest, evaluator guide, and technical-incident record.</p></div>
+                  <div class="download-actions">
+                    <button class="download-button" type="button" data-template="software-exam-pack" data-format="word">Word (.doc) <span aria-hidden="true">↓</span></button>
+                    <button class="download-button secondary" type="button" data-template="software-exam-pack" data-format="pdf">Fillable PDF <span aria-hidden="true">↓</span></button>
+                  </div>
+                </article>
+                <article class="template-card" id="ethics-decision-record-card" hidden>
+                  <span class="template-file-type">WORD + PDF</span>
+                  <div><small>PROFESSIONAL DUTY</small><h4>Duty, escalation, and decision record</h4><p>Document affected parties, professional obligations, evidence, options, escalation steps, safeguards, final judgement, and follow-up.</p></div>
+                  <div class="download-actions">
+                    <button class="download-button" type="button" data-template="ethics-decision-record" data-format="word">Word (.doc) <span aria-hidden="true">↓</span></button>
+                    <button class="download-button secondary" type="button" data-template="ethics-decision-record" data-format="pdf">Fillable PDF <span aria-hidden="true">↓</span></button>
+                  </div>
+                </article>
+                <article class="template-card" id="ethics-essay-map-card" hidden>
+                  <span class="template-file-type">WORD + PDF</span>
+                  <div><small>ESSAY DEVELOPMENT</small><h4>Ethics evidence and argument map</h4><p>Organize facts, uncertainty, affected parties, professional duties, ethical lenses, options, counterarguments, thesis, citations, and recommendations.</p></div>
+                  <div class="download-actions">
+                    <button class="download-button" type="button" data-template="ethics-essay-map" data-format="word">Word (.doc) <span aria-hidden="true">↓</span></button>
+                    <button class="download-button secondary" type="button" data-template="ethics-essay-map" data-format="pdf">Fillable PDF <span aria-hidden="true">↓</span></button>
+                  </div>
                 </article>
                 <article class="template-card external-template" id="external-template-card" hidden>
                   <span class="template-file-type">LINK</span>
@@ -332,7 +398,7 @@
               </div>
               <div class="download-note">
                 <span aria-hidden="true">✓</span>
-                <p><strong>Editable and reusable.</strong> Downloaded HTML templates open in any browser and can be printed, saved as PDF, or edited in a document editor.</p>
+                <p><strong>Editable and reusable.</strong> Word downloads can be fully revised in a document editor. PDFs include fillable fields for planning, scoring, and feedback.</p>
               </div>
             </section>
           </div>
