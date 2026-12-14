@@ -1606,7 +1606,7 @@ function openCaseStudy(index) {
 }
 
 function escapeHtml(value) {
-  return value.replace(/[&<>'"]/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[character]));
+  return String(value ?? '').replace(/[&<>'"]/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[character]));
 }
 
 function downloadBlob(blob, filename) {
@@ -1614,8 +1614,12 @@ function downloadBlob(blob, filename) {
   const link = document.createElement('a');
   link.href = url;
   link.download = filename;
+  link.rel = 'noopener';
+  link.style.display = 'none';
+  document.body.appendChild(link);
   link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
 function toPdfText(value) {
@@ -1764,6 +1768,9 @@ function downloadTemplate(type, format) {
   const isEthicalDilemmaEssay = isAssessment && currentItemId === 'assessment-12';
   const relatedItems = CATEGORY_DATA[currentCategoryId][isAssessment ? 'learning' : 'assessment']
     .map(id => document.getElementById(`${isAssessment ? 'activity' : 'assessment'}-${id}`).textContent.trim());
+  const assessmentDescription = isAssessment
+    ? ASSESSMENT_DESCRIPTIONS[Number(currentItemId.replace('assessment-', ''))]
+    : '';
   const safeTitle = escapeHtml(itemTitle);
   const safeCategory = escapeHtml(category.name);
   const slug = itemTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 55);
@@ -1781,7 +1788,7 @@ function downloadTemplate(type, format) {
     <h1>Assessment Method Design Worksheet</h1><p class="subtitle">${safeTitle}</p>
     <table class="meta"><tr><th>Graduate attribute</th><td>GA ${String(currentCategoryId).padStart(2, '0')} — ${safeCategory}</td></tr><tr><th>Course / term</th><td></td></tr><tr><th>Evaluator</th><td></td></tr></table>
     <h2>1. Evidence target</h2><p>What observable knowledge, skill, or professional judgement should this assessment reveal?</p><div class="writing tall"></div>
-    <h2>2. Assessment description</h2><p>${escapeHtml(ASSESSMENT_DESCRIPTIONS[Number(currentItemId.replace('assessment-', ''))])}</p>
+    <h2>2. Assessment description</h2><p>${escapeHtml(assessmentDescription)}</p>
     <h2>3. Task, conditions, and instructions</h2><table><tr><th>Prompt / task</th><td></td></tr><tr><th>Time and resources</th><td></td></tr><tr><th>Individual / team conditions</th><td></td></tr><tr><th>Submission format</th><td></td></tr></table>
     <h2>4. Criteria and scoring</h2><p>Define the criteria, performance levels, weighting, and minimum acceptable achievement.</p><div class="writing tall"></div>
     <h2>5. Feedback plan</h2><p>When and how will students receive feedback, and what will they do with it?</p><div class="writing"></div>
@@ -2178,7 +2185,7 @@ function downloadTemplate(type, format) {
   ];
   const assessmentSections = [
     {heading: 'Evidence target', prompt: 'What observable knowledge, skill, or professional judgement should this assessment reveal?', height: 90},
-    {heading: 'Assessment description', prompt: ASSESSMENT_DESCRIPTIONS[Number(currentItemId.replace('assessment-', ''))], height: 78},
+    {heading: 'Assessment description', prompt: assessmentDescription, height: 78},
     {heading: 'Task, conditions, and instructions', prompt: 'Define the prompt, time and resources, individual or team conditions, and submission format.', height: 110},
     {heading: 'Criteria and scoring', prompt: 'Define criteria, performance levels, weighting, and minimum acceptable achievement.', height: 100},
     {heading: 'Feedback plan', prompt: 'When and how will students receive feedback, and what will they do with it?', height: 78},
@@ -2416,78 +2423,8 @@ backToCases.addEventListener('click', () => {
   caseStudyList.hidden = false;
   caseStudyList.querySelector('.case-study-card')?.focus();
 });
-// ==========================================
-// TEMPLATE DOWNLOAD HANDLER
-// Works for both learning activities and assessment methods
-// ==========================================
-
-document.addEventListener('click', function(event) {
-
-  // Identify the clicked download button.
-  const button = event.target.closest('.download-button[data-template]');
-
-  if (!button) return;
-
-  event.preventDefault();
-
-  // Find the activity or assessment currently selected.
-  const selectedItem = document.querySelector('.rectangle.selected');
-
-  if (selectedItem) {
-
-    currentItemId = selectedItem.id;
-
-    currentResourceType = selectedItem.classList.contains('white')
-      ? 'assessment'
-      : 'activity';
-
-    currentCategoryId = categoryForItem(
-      currentItemId,
-      currentResourceType === 'assessment' ? 'assessment' : 'learning',
-      currentResourceType
-    );
-  }
-
-  // Make sure the selected item exists.
-  if (
-    !currentItemId ||
-    !currentCategoryId ||
-    !document.getElementById(currentItemId)
-  ) {
-    console.error(
-      'Template download stopped: no activity or assessment is selected.'
-    );
-    alert('Please close this window and select an activity or assessment again.');
-    return;
-  }
-
-  // Get the requested template and format.
-  const templateType = button.dataset.template || 'planner';
-
-  const fileFormat = (
-    button.dataset.format || 'word'
-  ).toLowerCase();
-
-  // Generate and download the requested file.
-  try {
-
-    downloadTemplate(templateType, fileFormat);
-
-  } catch (error) {
-
-    console.error('Template download failed:', {
-      item: currentItemId,
-      template: templateType,
-      format: fileFormat,
-      error: error
-    });
-
-    alert(
-      'The template could not be generated. Please open the browser console and check the error.'
-    );
-
-  }
-
+document.querySelectorAll('.download-button[data-template]').forEach(button => {
+  button.addEventListener('click', () => downloadTemplate(button.dataset.template, button.dataset.format));
 });
 
 //WORK IN PROGRESS
